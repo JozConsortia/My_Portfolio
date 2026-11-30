@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Joseph Moleke Mokhampane - CV</title>
+    <!--
+      Source for public/Joseph-Mokhampane-CV.pdf.
+      Edit this file, then run `npm run cv` to regenerate the PDF.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 13mm 15mm 13mm;
+      }
+
+      :root {
+        --navy: #0b1d3a;
+        --navy-600: #24508f;
+        --rule: #c9d6eb;
+        --text: #1f2a40;
+        --muted: #56637b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        margin: 0;
+        color: var(--text);
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        font-size: 9.4pt;
+        line-height: 1.42;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Header */
+      header {
+        padding-bottom: 9pt;
+        border-bottom: 2.5pt solid var(--navy);
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 22pt;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        line-height: 1.1;
+      }
+
+      .headline {
+        margin: 3pt 0 7pt;
+        color: var(--navy-600);
+        font-size: 11pt;
+        font-weight: 600;
+      }
+
+      .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2pt 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--text);
+        font-size: 8.8pt;
+      }
+
+      .contact li:not(:last-child)::after {
+        content: '|';
+        margin: 0 6pt;
+        color: var(--rule);
+      }
+
+      /* Sections */
+      h2 {
+        break-after: avoid;
+        margin: 9.5pt 0 5pt;
+        padding-bottom: 2.5pt;
+        border-bottom: 0.75pt solid var(--rule);
+        color: var(--navy);
+        font-size: 10.2pt;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .entry {
+        margin-bottom: 8pt;
+        break-inside: avoid;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10pt;
+      }
+
+      .entry-title {
+        color: var(--navy);
+        font-size: 9.9pt;
+        font-weight: 700;
+      }
+
+      .entry-date {
+        flex-shrink: 0;
+        color: var(--muted);
+        font-size: 8.8pt;
+        font-weight: 500;
+      }
+
+      .entry-sub {
+        margin-top: 1pt;
+        color: var(--muted);
+        font-size: 8.7pt;
+      }
+
+      .entry-sub strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      ul.points {
+        margin: 3pt 0 0;
+        padding-left: 12pt;
+      }
+
+      ul.points li {
+        margin-bottom: 1.6pt;
+        padding-left: 1pt;
+      }
+
+      ul.points li::marker {
+        color: var(--navy-600);
+      }
+
+      .role {
+        margin: 0 0 5pt;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .role-title {
+        color: var(--navy);
+        font-size: 10.4pt;
+        font-weight: 700;
+      }
+
+      .client {
+        margin-left: 8pt;
+        padding-left: 8pt;
+        border-left: 1.5pt solid var(--rule);
+      }
+
+      /* Skills */
+      .skills {
+        display: grid;
+        grid-template-columns: 30mm 1fr;
+        gap: 3pt 10pt;
+        margin: 0;
+      }
+
+      .skills dt {
+        color: var(--navy);
+        font-weight: 700;
+      }
+
+      .skills dd {
+        margin: 0;
+      }
+
+      .inline-list {
+        margin: 0;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 18pt;
+      }
+
+      .avoid-break {
+        break-inside: avoid;
+      }
+
+      @media screen {
+        body {
+          max-width: 210mm;
+          margin: 24px auto;
+          padding: 13mm 15mm;
+          box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Joseph Moleke Mokhampane</h1>
+      <p class="headline">Software Developer · Full-Stack, Cloud &amp; DevOps · Computer Science Graduate</p>
+      <ul class="contact">
+        <li>South Africa</li>
+        <li>078 586 9599 / 069 328 7667</li>
+        <li><a href="mailto:josephmokhampane2@gmail.com">josephmokhampane2@gmail.com</a></li>
+      </ul>
+      <ul class="contact">
+        <li><a href="https://github.com/JozConsortia">github.com/JozConsortia</a></li>
+        <li><a href="https://www.linkedin.com/in/joseph-mokhampane-712b45315/">linkedin.com/in/joseph-mokhampane-712b45315</a></li>
+      </ul>
+    </header>
+
+    <h2>Professional Summary</h2>
+    <p>
+      Computer Science graduate from Tshwane University of Technology and full-stack developer who builds complete web
+      applications, from React and TypeScript front ends to Spring Boot, Node.js and FastAPI back ends on MySQL and
+      PostgreSQL. Delivered websites for two small businesses and built role-based platforms with JWT security, admin
+      dashboards and Google Gemini AI features. Programs in Java, C#, C, Python, JavaScript and TypeScript, with working
+      knowledge of Docker, Kubernetes, CI/CD, AWS and Azure. Seeking a graduate or junior role in software development,
+      cloud or DevOps.
+    </p>
+
+    <h2>Technical Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd>Java, C#, C, Python, JavaScript, TypeScript, SQL, HTML, CSS</dd>
+      <dt>Front end</dt>
+      <dd>React, React Native (Expo), Electron, Vite, Tailwind CSS, React Router</dd>
+      <dt>Back end</dt>
+      <dd>Spring Boot, Spring Security, Java EE (Servlets, JSP), JPA/Hibernate, Node.js, Express, FastAPI, Prisma, REST APIs, JWT</dd>
+      <dt>Databases</dt>
+      <dd>MySQL, PostgreSQL, Supabase, H2</dd>
+      <dt>Cloud &amp; DevOps</dt>
+      <dd>Docker, Kubernetes, CI/CD (GitHub Actions), AWS, Microsoft Azure, Vercel, Git, GitHub</dd>
+      <dt>AI</dt>
+      <dd>Google Gemini API (incl. function calling), OpenAI API, RapidOCR</dd>
+      <dt>Tools</dt>
+      <dd>IntelliJ IDEA, NetBeans, Visual Studio Code, MySQL Workbench, Maven, npm</dd>
+    </dl>
+
+    <h2>Freelance &amp; Client Work</h2>
+    <div class="role">
+      <span class="role-title">Freelance Web Developer</span>
+      <span class="entry-date">2026</span>
+    </div>
+
+    <div class="client">
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Astute Funerals</span>
+          <span class="entry-date">Funeral services &amp; cover provider, Pretoria</span>
+        </div>
+        <p class="entry-sub"><strong>Stack:</strong> React 19, TypeScript, Spring Boot 4 (Java 21), Spring Security, JPA/Hibernate, PostgreSQL</p>
+        <ul class="points">
+          <li>Built the public website and a secure admin dashboard with role-based staff accounts, where staff review and approve cover applications, reply to messages and export data to Excel.</li>
+          <li>Created a four-step online application with SA ID number validation that fills in date of birth and gender, plus a POPIA privacy notice on every form.</li>
+          <li>Packaged the site and REST API as a single deployable Spring Boot jar, with PostgreSQL (Supabase) for production.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Bulelwa’s Bakery &amp; Confectionery</span>
+          <span class="entry-date">Home bakery, Evaton</span>
+        </div>
+        <p class="entry-sub"><strong>Stack:</strong> React 19, Vite, JavaScript, CSS, Vercel</p>
+        <ul class="points">
+          <li>Designed and built a seven-page responsive website covering products, functions, ordering, contact and opening hours.</li>
+          <li>Added one-tap WhatsApp ordering with a pre-filled function order, click-to-call, email and Google Maps directions.</li>
+          <li>Wrote a build script that turns HTML founder letters into downloadable PDFs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Projects</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">TenderLens: AI-Assisted E-Tendering Platform</span>
+        <span class="entry-date">github.com/JozConsortia/E-tender</span>
+      </div>
+      <p class="entry-sub"><strong>Stack:</strong> React, TypeScript, Node.js, Express, Prisma, MySQL, Google Gemini</p>
+      <ul class="points">
+        <li>E-procurement workflow from draft to award, with six strictly separated roles (Admin, Bidder, BEC, BAC, Approver, Auditor) enforced on every API endpoint.</li>
+        <li>Gemini screens supplier documents at registration; fraud and misuse detection raises security alerts and every action is recorded in an audit log.</li>
+        <li>JWT authentication, bcrypt password hashing and account lockout.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">DriveSmart: Driving School Marketplace</span>
+        <span class="entry-date">github.com/JozConsortia/driving_school</span>
+      </div>
+      <p class="entry-sub"><strong>Stack:</strong> React, TypeScript, Tailwind CSS, Spring Boot 4 (Java 21), MySQL, Google Gemini</p>
+      <ul class="points">
+        <li>Learners search, compare and book driving lessons; schools manage instructors, vehicles and pricing; administrators moderate the platform.</li>
+        <li>Four user roles secured with JWT and BCrypt role-based access control.</li>
+        <li>AI chat assistant using Gemini function calling, restricted to recommending schools returned by a real database search.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">StudySync: AI Study Assistant for Web, Desktop and Mobile</span>
+        <span class="entry-date">github.com/JozConsortia/StudySync</span>
+      </div>
+      <p class="entry-sub"><strong>Stack:</strong> Python, FastAPI, React, Electron, React Native (Expo), MySQL, RapidOCR, Google Gemini</p>
+      <ul class="points">
+        <li>Extracts questions from uploaded exam papers (PDFs and photos) with OCR; Gemini produces answers, step-by-step solutions and follow-up help.</li>
+        <li>One account across web, desktop and mobile apps, with daily challenges, streaks, history and PDF export.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Java Enterprise Applications</span>
+        <span class="entry-date">Academic projects</span>
+      </div>
+      <p class="entry-sub"><strong>Stack:</strong> Java, Java EE (Servlets, JSP, JEE Security), JPA/Hibernate, SQL</p>
+      <ul class="points">
+        <li><strong>Smart Hospital Treatment Management System (SHTMS):</strong> patient and treatment administration designed from a systems analysis of healthcare workflows.</li>
+        <li><strong>Student Management System:</strong> student records, marks, pass rates, averages and performance reports, secured with JEE Security.</li>
+        <li><strong>Field Agent Manager</strong> (JPA/Hibernate) and <strong>Book &amp; Author Management System:</strong> database-driven CRUD web applications.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Developer Portfolio with Playable Chess AI</span>
+        <span class="entry-date">github.com/JozConsortia/My_Portfolio</span>
+      </div>
+      <p class="entry-sub"><strong>Stack:</strong> React, TypeScript, React Router, Docker, Nginx, GitHub Actions</p>
+      <ul class="points">
+        <li>Multi-page portfolio packaged as a Docker image and checked by a GitHub Actions CI pipeline on every push.</li>
+        <li>Includes a chess game with a minimax and alpha-beta pruning AI opponent at three difficulty levels.</li>
+      </ul>
+    </div>
+
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Diploma in Computer Science</span>
+        <span class="entry-date">2024 – 2026</span>
+      </div>
+      <p class="entry-sub"><strong>Tshwane University of Technology</strong>, Faculty of ICT, eMalahleni Campus</p>
+      <ul class="points">
+        <li>Majors: Software Programming, Mobile Device Programming, Database Design and Systems Analysis.</li>
+        <li>Distinctions: Discrete Structures, Advanced Discrete Structures, Computational Mathematics, Principles of Programming.</li>
+        <li>Relevant modules: Software Engineering, Advanced OOP, Database Programming, Internet Programming, Mobile Computing, Information Security, Operating Systems.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">National Senior Certificate (Grade 12)</span>
+        <span class="entry-date">2015</span>
+      </div>
+      <p class="entry-sub"><strong>Boitumelo Secondary School</strong></p>
+    </div>
+
+    <div class="two-col avoid-break">
+      <div>
+        <h2>Certifications</h2>
+        <p><strong>Extensive Python Fundamentals</strong>, Udemy (October 2025, 43.5 hours)</p>
+      </div>
+      <div>
+        <h2>Core Competencies</h2>
+        <p class="inline-list">
+          Problem solving · Critical thinking · Teamwork · Communication · Time management · Adaptability · Attention to
+          detail · Fast learner
+        </p>
+      </div>
+    </div>
+
+    <h2>References</h2>
+    <p>Available on request.</p>
+  </body>
+</html>

@@ -24,3 +24,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Personal documents (ID, transcripts) - never publish
+private/

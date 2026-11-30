@@ -1,0 +1,14 @@
+# Keep the Docker build context small and free of secrets
+node_modules
+dist
+.git
+.github
+.vscode
+.idea
+*.log
+
+# Secrets and personal documents must never enter an image
+.env
+*.env
+*.local
+private/
