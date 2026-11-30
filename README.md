@@ -30,7 +30,7 @@ npm run lint
 
 - Bio, skills, socials and contact details: [`src/data/profile.ts`](src/data/profile.ts)
 - Projects, case studies, accent colours and filters: [`src/data/projects.ts`](src/data/projects.ts)
-- Project screenshots: `public/projects/*.webp` (1200×750). Set a project's `image` to show its screenshot.
+- Project screenshots: `public/images/projects/*.webp` (1200×750). Set a project's `image` to show its screenshot.
 - Social link preview image: `public/og-image.png` (1200×630)
 
 Projects with a `caseStudy` automatically get their own page at `/projects/<slug>`.

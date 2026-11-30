@@ -15,43 +15,18 @@ export const profile = {
   cv: '/Joseph-Mokhampane-CV.pdf',
   photo: '/profile.jpeg',
   availability: 'Open to graduate & junior roles',
-  repo: `${GITHUB}/My_Portfolio`,
 }
 
 export type SocialIconName = 'linkedin' | 'github' | 'instagram' | 'tiktok'
 
-export type Social = { name: string; handle: string; href: string; icon: SocialIconName; blurb: string }
+export type Social = { name: string; handle: string; href: string; icon: SocialIconName }
 
 // Shown in the hero, footer, About and Contact pages, in this order.
 export const socials: Social[] = [
-  {
-    name: 'LinkedIn',
-    handle: 'Joseph Mokhampane',
-    href: profile.linkedin,
-    icon: 'linkedin',
-    blurb: 'Career updates and professional network',
-  },
-  {
-    name: 'GitHub',
-    handle: 'JozConsortia',
-    href: profile.github,
-    icon: 'github',
-    blurb: 'Source code for all my projects',
-  },
-  {
-    name: 'Instagram',
-    handle: '@the_realmoleke',
-    href: 'https://www.instagram.com/the_realmoleke/',
-    icon: 'instagram',
-    blurb: 'Software development posts and project updates',
-  },
-  {
-    name: 'TikTok',
-    handle: '@therealmoleke',
-    href: 'https://www.tiktok.com/@therealmoleke',
-    icon: 'tiktok',
-    blurb: 'Short videos about coding and building software',
-  },
+  { name: 'LinkedIn', handle: 'Joseph Mokhampane', href: profile.linkedin, icon: 'linkedin' },
+  { name: 'GitHub', handle: 'JozConsortia', href: profile.github, icon: 'github' },
+  { name: 'Instagram', handle: '@the_realmoleke', href: 'https://www.instagram.com/the_realmoleke/', icon: 'instagram' },
+  { name: 'TikTok', handle: '@therealmoleke', href: 'https://www.tiktok.com/@therealmoleke', icon: 'tiktok' },
 ]
 
 export const heroFacts = [
@@ -83,11 +58,11 @@ export const services: { icon: ServiceIcon; title: string; body: string }[] = [
 
 export const about = {
   intro:
-    'I’m Joseph Moleke Mokhampane, a full-stack software developer from South Africa with a Diploma in Computer Science from Tshwane University of Technology.',
+    'I’m Joseph Moleke Mokhampane. I finished my Diploma in Computer Science at Tshwane University of Technology in 2026, and I build web applications from the front end to the database.',
   paragraphs: [
-    'My studies covered the full software lifecycle: programming, object-oriented design, database design, systems analysis, software engineering, information security and operating systems. Along the way I earned distinctions in Discrete Structures, Advanced Discrete Structures, Computational Mathematics and Principles of Programming.',
-    'Outside the classroom I build complete products. I’ve delivered websites for two real businesses, a funeral cover provider and a home bakery, and built full-stack platforms for e-tendering, driving schools and AI-assisted studying using React, Spring Boot, Node.js and FastAPI.',
-    'I also work with the tools that get software into production: Docker, Kubernetes, CI/CD pipelines, AWS and Azure. I’m looking for a graduate or junior role in software development, cloud or DevOps where I can contribute and keep growing.',
+    'At TUT I majored in software programming, mobile programming, database design and systems analysis. I got distinctions in Discrete Structures, Advanced Discrete Structures, Computational Mathematics and Principles of Programming.',
+    'This year I built websites for two small businesses: Astute Funerals, a funeral cover provider in Pretoria, and Bulelwa’s Bakery in Evaton. I’ve also built TenderLens (e-tendering), DriveSmart (driving schools) and StudySync (help with past exam papers), mostly with React, Spring Boot, Node.js and FastAPI.',
+    'Lately I’ve been working with Docker, Kubernetes, GitHub Actions, AWS and Azure, because I want to understand how software gets deployed, not only how it’s written. I’m looking for a graduate or junior role in software development, cloud or DevOps.',
   ],
   strengths: [
     'Real client experience: websites designed, built and delivered for two small businesses.',
@@ -171,7 +146,8 @@ export const skillGroups: { icon: SkillIcon; title: string; description: string;
       'Spring Security',
       'Java EE (Servlets, JSP)',
       'JPA / Hibernate',
-      'Node.js & Express',
+      'Node.js',
+      'Express.js',
       'FastAPI',
       'Prisma',
       'MySQL',
@@ -189,7 +165,7 @@ export const skillGroups: { icon: SkillIcon; title: string; description: string;
     icon: 'sparkles',
     title: 'AI integration',
     description: 'Practical AI features inside real applications.',
-    skills: ['Google Gemini API', 'Function calling', 'OpenAI API', 'RapidOCR'],
+    skills: ['Google Gemini API', 'Groq API', 'Function calling', 'OpenAI API', 'RapidOCR'],
   },
   {
     icon: 'cpu',
@@ -249,6 +225,7 @@ export const techRibbon = [
   'React Native',
   'Spring Boot',
   'Node.js',
+  'Express.js',
   'FastAPI',
   'MySQL',
   'PostgreSQL',

@@ -45,8 +45,14 @@ jobs:
           docker run -d --name portfolio -p 8080:80 portfolio:${{ github.sha }}
           for i in $(seq 1 15); do curl -fs http://localhost:8080/ > /dev/null && break; sleep 1; done
           curl -fsS http://localhost:8080/ | grep -q '<div id="root">'
-          curl -fsS -o /dev/null http://localhost:8080/about        # client-side route falls back to index.html
+          # Client-side routes must return the app (200), not a redirect or 403
+          for path in /about /skills /projects /projects/astute-funerals /projects/chess /contact; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$path")
+            echo "$path -> $code"
+            [ "$code" = "200" ] || { echo "Expected 200 for $path"; exit 1; }
+          done
           curl -fsS -o /dev/null http://localhost:8080/Joseph-Mokhampane-CV.pdf
+          curl -fsS -o /dev/null http://localhost:8080/images/projects/astute-funerals.webp
 
       - name: Clean up
         if: always()

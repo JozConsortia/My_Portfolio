@@ -1,5 +1,5 @@
 // Project content. Edit here to add, reorder or update projects.
-// Screenshots live in public/projects/ — set `image` to show one instead of the illustrated visual.
+// Screenshots live in public/images/projects/ — set `image` to show one instead of the illustrated visual.
 
 const GITHUB = 'https://github.com/JozConsortia'
 
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     links: [caseStudyLink('astute-funerals'), source('astute-funeral')],
     visual: 'shield',
     accent: 'amber',
-    image: '/projects/astute-funerals.webp',
+    image: '/images/projects/astute-funerals.webp',
     category: 'client',
     areas: ['client', 'fullstack', 'java', 'frontend', 'backend'],
     caseStudy: {
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     links: [caseStudyLink('bulelwas-bakery'), source('bulelwas_bakery')],
     visual: 'store',
     accent: 'rose',
-    image: '/projects/bulelwas-bakery.webp',
+    image: '/images/projects/bulelwas-bakery.webp',
     category: 'client',
     areas: ['client', 'frontend'],
     caseStudy: {
@@ -143,11 +143,11 @@ export const projects: Project[] = [
       'Fraud and misuse detection that raises security alerts, plus a complete audit log',
       'JWT authentication, bcrypt password hashing and account lockout',
     ],
-    tags: ['React', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'MySQL', 'Gemini API'],
+    tags: ['React', 'TypeScript', 'Node.js', 'Express.js', 'Prisma', 'MySQL', 'Gemini API'],
     links: [caseStudyLink('tenderlens'), source('E-tender')],
     visual: 'file',
     accent: 'teal',
-    image: '/projects/tenderlens.webp',
+    image: '/images/projects/tenderlens.webp',
     category: 'featured',
     areas: ['fullstack', 'ai', 'frontend', 'backend'],
     caseStudy: {
@@ -157,7 +157,7 @@ export const projects: Project[] = [
         'A role-separated e-tendering platform that covers the whole lifecycle, from publishing a tender to awarding it, with AI screening of supplier documents and automated misuse detection along the way.',
       architecture: [
         'React 18, TypeScript and Vite front end, where each role only ever sees its own workspace',
-        'Node.js, Express 5 and TypeScript REST API with JWT authentication, bcrypt password hashing and account lockout',
+        'Node.js, Express.js 5 and TypeScript REST API with JWT authentication, bcrypt password hashing and account lockout',
         'Prisma ORM on MySQL for tenders, bids, evaluations and the audit log',
         'Google Gemini checks each uploaded company document for type, readability and authenticity during supplier registration',
         'Every state-changing action is recorded, and attempted breaches of the role rules raise security alerts',
@@ -180,7 +180,7 @@ export const projects: Project[] = [
     links: [caseStudyLink('drivesmart'), source('driving_school')],
     visual: 'car',
     accent: 'lime',
-    image: '/projects/drivesmart.webp',
+    image: '/images/projects/drivesmart.webp',
     category: 'featured',
     areas: ['fullstack', 'ai', 'java', 'frontend', 'backend'],
     caseStudy: {
@@ -213,7 +213,7 @@ export const projects: Project[] = [
     links: [caseStudyLink('studysync'), source('StudySync')],
     visual: 'book',
     accent: 'violet',
-    image: '/projects/studysync.webp',
+    image: '/images/projects/studysync.webp',
     category: 'featured',
     areas: ['fullstack', 'ai', 'frontend', 'backend'],
     caseStudy: {
@@ -262,7 +262,7 @@ export const projects: Project[] = [
     links: [source('PastPaperSystem')],
     visual: 'layers',
     accent: 'indigo',
-    image: '/projects/past-paper-system.webp',
+    image: '/images/projects/past-paper-system.webp',
     category: 'more',
     areas: ['fullstack', 'ai', 'frontend', 'backend'],
   },
@@ -339,9 +339,9 @@ export const projects: Project[] = [
     slug: 'microservices',
     title: 'Back-End API Microservices',
     kind: 'freeCodeCamp projects',
-    summary: 'Timestamp, request header parser and URL shortener microservices built with Node.js and Express.',
+    summary: 'Timestamp, request header parser and URL shortener microservices built with Node.js and Express.js.',
     highlights: [],
-    tags: ['Node.js', 'Express', 'REST APIs'],
+    tags: ['Node.js', 'Express.js', 'REST APIs'],
     links: [source('timestamp-microservice')],
     visual: 'server',
     accent: 'teal',

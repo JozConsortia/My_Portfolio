@@ -5,10 +5,11 @@
 //   CHROME_PATH="/path/to/chrome" npm run cv
 
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { PDFDocument } from 'pdf-lib'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const input = join(root, 'cv', 'cv.html')
@@ -50,6 +51,15 @@ try {
     ],
     { stdio: 'inherit' },
   )
+
+  // Replace the headless-browser metadata with the details a normal "Save as PDF" would carry
+  const pdf = await PDFDocument.load(readFileSync(output), { updateMetadata: false })
+  pdf.setTitle('Joseph Moleke Mokhampane - CV')
+  pdf.setAuthor('Joseph Moleke Mokhampane')
+  pdf.setSubject('Curriculum vitae')
+  pdf.setCreator('Google Chrome')
+  writeFileSync(output, await pdf.save())
+
   console.log(`CV written to ${output}`)
 } finally {
   rmSync(profileDir, { recursive: true, force: true })
