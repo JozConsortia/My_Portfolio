@@ -7,12 +7,6 @@
       Source for public/Joseph-Mokhampane-CV.pdf.
       Edit this file, then run `npm run cv` to regenerate the PDF.
     -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    />
     <style>
       @page {
         size: A4;
@@ -39,7 +33,8 @@
       body {
         margin: 0;
         color: var(--text);
-        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        font-family: Arial, Helvetica, sans-serif;
+        font-variant-ligatures: none;
         font-size: 9.4pt;
         line-height: 1.42;
       }
@@ -120,7 +115,9 @@
       }
 
       .role {
+        display: block;
         margin: 0 0 5pt;
+        color: var(--muted);
       }
 
       .entry-title {
@@ -209,10 +206,10 @@
   <body>
     <header>
       <h1>Joseph Moleke Mokhampane</h1>
-      <p class="headline">Junior Software Developer · Computer Science Graduate (TUT)</p>
+      <p class="headline">Junior Software Developer | Computer Science Graduate</p>
       <ul class="contact">
         <li>South Africa</li>
-        <li>078 586 9599 / 069 328 7667</li>
+        <li>078 586 9599 (WhatsApp) / 069 328 7667</li>
         <li><a href="mailto:josephmokhampane2@gmail.com">josephmokhampane2@gmail.com</a></li>
       </ul>
       <ul class="contact">
@@ -221,7 +218,7 @@
       </ul>
     </header>
 
-    <h2>Profile</h2>
+    <h2>Summary</h2>
     <p>
       I finished my Diploma in Computer Science at Tshwane University of Technology in 2026. Most of what I build is
       full-stack: a React and TypeScript front end, an API in Spring Boot, Node.js or FastAPI, and a MySQL or PostgreSQL
@@ -232,27 +229,28 @@
 
     <h2>Technical Skills</h2>
     <dl class="skills">
-      <dt>Languages</dt>
-      <dd>Java, C#, C, Python, JavaScript, TypeScript, SQL, HTML, CSS</dd>
+      <dt>Programming</dt>
+      <dd>Java, C# (.NET), C, Python, JavaScript, TypeScript, SQL, Bash, HTML, CSS</dd>
       <dt>Front end</dt>
       <dd>React, React Native (Expo), Electron, Vite, Tailwind CSS</dd>
       <dt>Back end</dt>
-      <dd>Spring Boot, Spring Security, Java EE (Servlets, JSP), JPA/Hibernate, Node.js, Express.js, FastAPI, Prisma, REST, JWT</dd>
+      <dd>Spring Boot, Spring Security, Java EE (Servlets, JSP), JPA/Hibernate, Node.js, Express.js, FastAPI, Prisma, REST APIs, JWT authentication</dd>
       <dt>Databases</dt>
       <dd>MySQL, PostgreSQL, Supabase, H2</dd>
       <dt>Cloud &amp; DevOps</dt>
-      <dd>Docker, Kubernetes, GitHub Actions, AWS, Microsoft Azure, Vercel, Git</dd>
+      <dd>Docker containers, Kubernetes, CI/CD (GitHub Actions), Nginx, AWS, Microsoft Azure, Vercel, Git</dd>
       <dt>AI</dt>
       <dd>Google Gemini API (including function calling), Groq API, OpenAI API, RapidOCR</dd>
+      <dt>Concepts</dt>
+      <dd>Object-oriented programming (OOP), algorithms, database design and normalisation, systems analysis, SDLC</dd>
       <dt>Tools</dt>
       <dd>IntelliJ IDEA, NetBeans, VS Code, MySQL Workbench, Maven, npm</dd>
+      <dt>Strengths</dt>
+      <dd>Problem solving, teamwork, communication with clients, learning new tools quickly</dd>
     </dl>
 
-    <h2>Freelance Work</h2>
-    <div class="role">
-      <span class="role-title">Freelance Web Developer</span>
-      <span class="entry-date">2026</span>
-    </div>
+    <h2>Work Experience</h2>
+    <p class="role"><span class="role-title">Freelance Web Developer</span> | Self-employed | 2026</p>
 
     <div class="client">
       <div class="entry">
@@ -265,20 +263,20 @@
           <li>Built the public website and the staff dashboard. Staff can approve or decline cover applications, reply to messages, print applications on a letterhead and export them to Excel.</li>
           <li>The online application has four steps. Typing in an SA ID number fills in date of birth and gender, and the form keeps its answers if the page is refreshed.</li>
           <li>Staff log in with role-based accounts (Spring Security), and every form links to a POPIA privacy notice.</li>
-          <li>The React build is bundled into the Spring Boot app, so the whole site deploys as one jar file.</li>
+          <li>Set up deployment as a single Spring Boot jar that serves both the React site and the REST API, with PostgreSQL on Supabase in production.</li>
         </ul>
       </div>
 
       <div class="entry">
         <div class="entry-head">
-          <span class="entry-title">Bulelwa’s Bakery &amp; Confectionery</span>
+          <span class="entry-title">Bulelwa's Bakery &amp; Confectionery</span>
           <span class="entry-date">Home bakery, Evaton</span>
         </div>
         <p class="entry-sub"><strong>Stack:</strong> React 19, Vite, JavaScript, CSS</p>
         <ul class="points">
-          <li>Designed and built a seven-page site for products, functions, orders, opening hours and contact details. It also works on older phones.</li>
+          <li>Designed and built a seven-page responsive site for products, functions, orders, opening hours and contact details. It also works on older phones.</li>
           <li>Function orders open in WhatsApp with the details already filled in. Customers can also call, email or get Google Maps directions with one tap.</li>
-          <li>Wrote a small Node script that turns the founder’s letters from HTML into downloadable PDFs.</li>
+          <li>Wrote a small Node script that turns the founder's letters from HTML into downloadable PDFs.</li>
         </ul>
       </div>
     </div>
@@ -292,7 +290,7 @@
       <p class="entry-sub"><strong>Stack:</strong> React, TypeScript, Node.js, Express.js, Prisma, MySQL, Google Gemini</p>
       <ul class="points">
         <li>Modelled on a provincial treasury: admins publish tenders, suppliers submit bids, and separate committees evaluate, adjudicate and approve awards.</li>
-        <li>Six user roles, each limited to its own workspace. The API checks the user’s role on every endpoint.</li>
+        <li>Six user roles, each limited to its own workspace. The API checks the user's role on every endpoint.</li>
         <li>Gemini checks supplier documents at sign-up. Suspicious activity raises an alert, and every change goes into an audit log.</li>
       </ul>
     </div>
@@ -305,7 +303,7 @@
       <p class="entry-sub"><strong>Stack:</strong> React, TypeScript, Tailwind CSS, Spring Boot 4, Java 21, MySQL, Google Gemini</p>
       <ul class="points">
         <li>Learners search for schools and book lessons. Schools manage their instructors, cars and prices, and an admin approves new schools.</li>
-        <li>Four user roles, with JWT login and BCrypt password hashing.</li>
+        <li>Four user roles, with JWT authentication and BCrypt password hashing.</li>
         <li>Added a Gemini chat assistant that can only suggest schools it finds through a real database query.</li>
       </ul>
     </div>
@@ -324,14 +322,15 @@
 
     <div class="entry">
       <div class="entry-head">
-        <span class="entry-title">Java web applications</span>
-        <span class="entry-date">Academic projects</span>
+        <span class="entry-title">Java and database projects</span>
+        <span class="entry-date">Academic and freeCodeCamp</span>
       </div>
-      <p class="entry-sub"><strong>Stack:</strong> Java, Java EE (Servlets, JSP, JEE Security), JPA/Hibernate, SQL</p>
+      <p class="entry-sub"><strong>Stack:</strong> Java, Java EE (Servlets, JSP, JEE Security), JPA/Hibernate, SQL, PostgreSQL, Bash</p>
       <ul class="points">
         <li><strong>Smart Hospital Treatment Management System:</strong> patient and treatment records, designed from a systems analysis of hospital workflows.</li>
         <li><strong>Student Management System:</strong> student records, marks, pass rates, averages and reports, secured with JEE Security.</li>
         <li><strong>Field Agent Manager</strong> (JPA/Hibernate) and <strong>Book &amp; Author Management System:</strong> database-backed CRUD apps.</li>
+        <li><strong>Relational database projects (freeCodeCamp):</strong> Bash scripting to load and query PostgreSQL databases, including a salon appointment scheduler.</li>
       </ul>
     </div>
 
@@ -342,7 +341,7 @@
       </div>
       <p class="entry-sub"><strong>Stack:</strong> React, TypeScript, Docker, Nginx, GitHub Actions</p>
       <ul class="points">
-        <li>My portfolio runs in a Docker container behind Nginx. A GitHub Actions pipeline lints and builds it, then starts the container and tests it.</li>
+        <li>My portfolio runs in Docker containers behind Nginx. A GitHub Actions CI pipeline lints and builds it, then starts the container and tests every page.</li>
         <li>It includes a chess game I wrote, where the computer opponent uses minimax search with alpha-beta pruning.</li>
       </ul>
     </div>
@@ -351,7 +350,7 @@
     <div class="entry">
       <div class="entry-head">
         <span class="entry-title">Diploma in Computer Science</span>
-        <span class="entry-date">2024 – 2026</span>
+        <span class="entry-date">2024 - 2026</span>
       </div>
       <p class="entry-sub"><strong>Tshwane University of Technology</strong>, eMalahleni Campus</p>
       <ul class="points">
@@ -368,18 +367,11 @@
       <p class="entry-sub"><strong>Boitumelo Secondary School</strong></p>
     </div>
 
-    <div class="two-col">
-      <div>
-        <h2>Certificate</h2>
-        <p><strong>Extensive Python Fundamentals</strong>, Udemy, October 2025 (43.5 hours)</p>
-      </div>
-      <div>
-        <h2>Languages Spoken</h2>
-        <p>Sesotho (home language), English</p>
-      </div>
-    </div>
+    <h2>Certifications</h2>
+    <p><strong>Extensive Python Fundamentals</strong>, Udemy, October 2025 (43.5 hours)</p>
 
-    <h2>References</h2>
-    <p>Available on request.</p>
+    <h2>Languages</h2>
+    <p>Sesotho (home language), English</p>
+
   </body>
 </html>

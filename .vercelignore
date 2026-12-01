@@ -1,0 +1,8 @@
+# Never upload these when deploying with the Vercel CLI
+private/
+.env
+*.env
+*.local
+node_modules
+dist
+docs/

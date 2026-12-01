@@ -17,6 +17,15 @@ export const profile = {
   availability: 'Open to graduate & junior roles',
 }
 
+// WhatsApp chat: number in international format (27 = South Africa, no leading 0)
+export const whatsapp = {
+  number: '27785869599',
+  display: '078 586 9599',
+  greeting: 'Hi Joseph, I came across your portfolio and would like to chat.',
+}
+
+export const whatsappUrl = `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(whatsapp.greeting)}`
+
 export type SocialIconName = 'linkedin' | 'github' | 'instagram' | 'tiktok'
 
 export type Social = { name: string; handle: string; href: string; icon: SocialIconName }

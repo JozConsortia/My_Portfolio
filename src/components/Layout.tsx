@@ -2,6 +2,7 @@ import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { WhatsAppButton } from './WhatsAppButton'
 
 export function Layout() {
   const { pathname } = useLocation()
@@ -23,6 +24,7 @@ export function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <WhatsAppButton />
     </>
   )
 }

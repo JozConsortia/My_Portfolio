@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
-import { profile, socials } from '../data/profile'
-import { DownloadIcon, MailIcon } from './Icons'
+import { profile, socials, whatsappUrl } from '../data/profile'
+import { DownloadIcon, MailIcon, WhatsappIcon } from './Icons'
 import { SocialIcon } from './Social'
 
 const PAGES = [
@@ -48,6 +48,11 @@ export function Footer() {
             <li>
               <a href={`mailto:${profile.email}`}>
                 <MailIcon /> Email
+              </a>
+            </li>
+            <li>
+              <a href={whatsappUrl} target="_blank" rel="noreferrer">
+                <WhatsappIcon /> WhatsApp
               </a>
             </li>
             {socials.map((social) => (

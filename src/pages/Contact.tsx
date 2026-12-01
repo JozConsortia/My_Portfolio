@@ -1,8 +1,16 @@
 import { useState, type FormEvent } from 'react'
 import { EmailText, PageHeader } from '../components/Sections'
-import { ArrowRightIcon, BriefcaseIcon, DownloadIcon, ExternalLinkIcon, MailIcon, MapPinIcon } from '../components/Icons'
+import {
+  ArrowRightIcon,
+  BriefcaseIcon,
+  DownloadIcon,
+  ExternalLinkIcon,
+  MailIcon,
+  MapPinIcon,
+  WhatsappIcon,
+} from '../components/Icons'
 import { SocialIcon } from '../components/Social'
-import { profile, socials } from '../data/profile'
+import { profile, socials, whatsapp, whatsappUrl } from '../data/profile'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 // Optional: set VITE_CONTACT_ENDPOINT (e.g. a Formspree form URL) in .env to deliver
@@ -70,6 +78,18 @@ export default function Contact() {
                       <EmailText email={profile.email} />
                     </span>
                   </span>
+                </a>
+              </li>
+              <li>
+                <a className="contact-item" href={whatsappUrl} target="_blank" rel="noreferrer">
+                  <span className="contact-icon contact-icon--whatsapp">
+                    <WhatsappIcon />
+                  </span>
+                  <span>
+                    <span className="contact-label">WhatsApp</span>
+                    <span className="contact-value">{whatsapp.display}</span>
+                  </span>
+                  <span className="contact-cta">Chat now</span>
                 </a>
               </li>
               <li>
@@ -153,6 +173,11 @@ export default function Contact() {
                   <a href={`mailto:${profile.email}`}>
                     <EmailText email={profile.email} />
                   </a>
+                  , or{' '}
+                  <a href={whatsappUrl} target="_blank" rel="noreferrer">
+                    message me on WhatsApp
+                  </a>
+                  .
                 </p>
               </div>
 
