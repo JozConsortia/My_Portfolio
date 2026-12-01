@@ -12,6 +12,8 @@ and CV, with a playable chess game built in.
 I'm a Computer Science graduate from Tshwane University of Technology (2026), looking for a graduate or junior role in
 software development, cloud or DevOps.
 
+🌐 **Live site: [www.josephmokhampane.co.za](https://www.josephmokhampane.co.za)**
+
 **[Download my CV](public/Joseph-Mokhampane-CV.pdf)** · **[LinkedIn](https://www.linkedin.com/in/joseph-mokhampane-712b45315/)** · **[Email](mailto:josephmokhampane2@gmail.com)** · **[WhatsApp](https://wa.me/27785869599)**
 
 ![Home page](docs/screenshots/home.webp)
@@ -166,7 +168,7 @@ page route to the React app and caches hashed assets for a year.
 
 ## Deployment
 
-The site is hosted on **Vercel**, which builds it with `npm run build` and serves `dist/`.
+The site is hosted on **Vercel** at [www.josephmokhampane.co.za](https://www.josephmokhampane.co.za) (domain registered with Truehost, DNS on Vercel). Vercel builds it with `npm run build` and serves `dist/`.
 [`vercel.json`](vercel.json) makes direct links such as `/about` work.
 
 - **From GitHub:** every push to `main` deploys to production, and other branches get preview links.
