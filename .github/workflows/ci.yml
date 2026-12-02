@@ -53,6 +53,10 @@ jobs:
           done
           curl -fsS -o /dev/null http://localhost:8080/Joseph-Mokhampane-CV.pdf
           curl -fsS -o /dev/null http://localhost:8080/images/projects/astute-funerals.webp
+          curl -fsS -o /dev/null http://localhost:8080/favicon.ico
+          # These must be the real files, not the React app's HTML
+          curl -fsS http://localhost:8080/robots.txt | grep -q '^Sitemap:'
+          curl -fsS http://localhost:8080/sitemap.xml | grep -q '<urlset'
 
       - name: Clean up
         if: always()

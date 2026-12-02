@@ -100,6 +100,8 @@ My_Portfolio/
 ├── public/
 │   ├── images/projects/       # Project screenshots (WebP, 1200x750)
 │   ├── og-image.png           # Link-preview image (1200x630)
+│   ├── favicon.ico / .svg     # Browser tab icons (plus apple-touch-icon.png)
+│   ├── robots.txt, sitemap.xml # Help search engines find every page
 │   └── Joseph-Mokhampane-CV.pdf
 ├── scripts/build-cv.mjs       # Prints the CV to PDF
 ├── src/
@@ -112,7 +114,7 @@ My_Portfolio/
 │   ├── projects/chess/        # The chess game
 │   └── styles/                # Page and project styles
 ├── Dockerfile
-└── vercel.json                # Sends every route to the React app
+└── vercel.json                # Sends every route to the React app, sets security headers
 ```
 
 ## Updating the content

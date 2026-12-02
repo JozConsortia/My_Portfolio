@@ -7,6 +7,8 @@ export default function NotFound() {
 
   return (
     <section className="not-found">
+      {/* React moves this into <head>, so search engines don't index unknown URLs */}
+      <meta name="robots" content="noindex" />
       <div className="container not-found-inner">
         <p className="kicker">Error 404</p>
         <h1>This page doesn’t exist.</h1>

@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from 'react'
+import { useMemo, useState, useEffect, useEffectEvent } from 'react'
 import './ChessGame.css'
 
 type PieceType = 'pawn' | 'rook' | 'knight' | 'bishop' | 'queen' | 'king'
@@ -410,43 +410,52 @@ function ChessGame() {
     }
   }, [user])
 
-  // Timer Countdown Logic
+  // Functional updates, so a move and a win recorded together both count
+  const recordMove = () => {
+    setStats((prev) => ({ ...prev, movesMade: prev.movesMade + 1 }))
+  }
+
+  const recordGameResult = (gameWinnerColor: 'w' | 'b') => {
+    const isPlayerWin = gameWinnerColor === 'w'
+    setStats((prev) => ({
+      ...prev,
+      gamesPlayed: prev.gamesPlayed + 1,
+      wins: isPlayerWin ? prev.wins + 1 : prev.wins,
+      losses: isPlayerWin ? prev.losses : prev.losses + 1,
+    }))
+  }
+
+  // Runs when a player's clock reaches zero. As an effect event it always sees the latest state.
+  const handleTimeout = useEffectEvent((loser: PieceColor) => {
+    setWinner(loser === 'w' ? 'Black Wins on Time!' : 'White Wins on Time!')
+    if (soundEnabled) playSound('win')
+    recordGameResult(loser === 'w' ? 'b' : 'w')
+  })
+
+  // Chess clock: count the side to move down once a second
   useEffect(() => {
     if (!opponent || winner || timeControl === 0) return
 
-    const timer = setInterval(() => {
-      if (turn === 'w') {
-        setWhiteTime((prev) => {
-          if (prev <= 1) {
-            setWinner('Black Wins on Time!')
-            if (soundEnabled) playSound('win')
-            recordGameResult('b')
-            return 0
-          }
-          return prev - 1
-        })
+    const remaining = turn === 'w' ? whiteTime : blackTime
+    const setTime = turn === 'w' ? setWhiteTime : setBlackTime
+    const timer = setTimeout(() => {
+      if (remaining <= 1) {
+        setTime(0)
+        handleTimeout(turn)
       } else {
-        setBlackTime((prev) => {
-          if (prev <= 1) {
-            setWinner('White Wins on Time!')
-            if (soundEnabled) playSound('win')
-            recordGameResult('w')
-            return 0
-          }
-          return prev - 1
-        })
+        setTime(remaining - 1)
       }
     }, 1000)
 
-    return () => clearInterval(timer)
-  }, [opponent, turn, winner, timeControl, soundEnabled])
+    return () => clearTimeout(timer)
+  }, [opponent, turn, winner, timeControl, whiteTime, blackTime])
 
-  const saveStats = (newStats: UserStats) => {
-    setStats(newStats)
+  // Save the signed-in player's stats whenever they change
+  useEffect(() => {
     if (user) {
-      localStorage.setItem(`chess_user_stats_${user.name}`, JSON.stringify(newStats))
+      localStorage.setItem(`chess_user_stats_${user.name}`, JSON.stringify(stats))
     }
-  }
+  }, [user, stats])
 
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault()
@@ -608,23 +617,6 @@ function ChessGame() {
     localStorage.setItem(`chess_ai_weight_${bestKey}`, (currentWeight + 0.1).toFixed(2))
 
     return bestMove
-  }
-
-  const recordMove = () => {
-    saveStats({
-      ...stats,
-      movesMade: stats.movesMade + 1,
-    })
-  }
-
-  const recordGameResult = (gameWinnerColor: 'w' | 'b') => {
-    const isPlayerWin = gameWinnerColor === 'w'
-    saveStats({
-      ...stats,
-      gamesPlayed: stats.gamesPlayed + 1,
-      wins: isPlayerWin ? stats.wins + 1 : stats.wins,
-      losses: !isPlayerWin ? stats.losses + 1 : stats.losses,
-    })
   }
 
   const startMatch = (selectedOpponent: OpponentType) => {
